@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte | Futuro Sustentável</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --primary: #15803d;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #4ade80;
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: #4ade80;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgb(22 163 74 / 0.25);
+        }
+        
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="font-sans text-gray-800 overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-3xl shadow-inner">
+                        🌱
+                    </div>
+                    <div>
+                        <span class="text-3xl font-bold text-emerald-700 tracking-tight">Agro</span>
+                        <span class="text-3xl font-bold text-emerald-600 tracking-tight">Forte</span>
+                    </div>
+                </div>
+
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-10 text-lg font-medium">
+                    <a href="#home" onclick="smoothScrollTo('home')" class="nav-link text-emerald-700">Início</a>
+                    <a href="#sobre" onclick="smoothScrollTo('sobre')" class="nav-link text-emerald-700">Sobre</a>
+                    <a href="#sustentabilidade" onclick="smoothScrollTo('sustentabilidade')" class="nav-link text-emerald-700">Sustentabilidade</a>
+                    <a href="#produtos" onclick="smoothScrollTo('produtos')" class="nav-link text-emerald-700">Produtos</a>
+                    <a href="#contato" onclick="smoothScrollTo('contato')" class="nav-link text-emerald-700">Contato</a>
+                </div>
+
+                <!-- Botão CTA -->
+                <a href="#contato" 
+                   onclick="smoothScrollTo('contato')"
+                   class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-8 py-3 rounded-3xl transition-all flex items-center gap-2 shadow-md">
+                    <i class="fas fa-tractor"></i>
+                    <span>Entre em Contato</span>
+                </a>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-emerald-700 text-3xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="flex flex-col p-6 gap-6 text-xl font-medium">
+                <a href="#home" onclick="toggleMobileMenu()" class="nav-link">Início</a>
+                <a href="#sobre" onclick="toggleMobileMenu()" class="nav-link">Sobre</a>
+                <a href="#sustentabilidade" onclick="toggleMobileMenu()" class="nav-link">Sustentabilidade</a>
+                <a href="#produtos" onclick="toggleMobileMenu()" class="nav-link">Produtos</a>
+                <a href="#contato" onclick="toggleMobileMenu()" class="nav-link">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-bg h-screen flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-3 bg-white/20 backdrop-blur-md px-6 py-2 rounded-3xl mb-8">
+                    <span class="text-emerald-300 text-sm font-medium tracking-widest">MAIO 2026</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-none mb-6">
+                    AGRO FORTE<br>
+                    <span class="text-emerald-300">FUTURO SUSTENTÁVEL</span>
+                </h1>
+                
+                <p class="text-2xl md:text-3xl mb-10 text-emerald-100">
+                    Equilíbrio entre produção agrícola e meio ambiente: tecnologia, inovação e respeito pela natureza
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="#sustentabilidade" 
+                       onclick="smoothScrollTo('sustentabilidade')"
+                       class="bg-emerald-500 hover:bg-emerald-600 text-white text-xl font-semibold px-12 py-5 rounded-3xl transition-all flex items-center justify-center gap-3 shadow-2xl">
+                        <i class="fas fa-leaf text-2xl"></i>
+                        <span>Conheça nosso projeto</span>
+                    </a>
+                    <a href="#contato" 
+                       onclick="smoothScrollTo('contato')"
+                       class="border-2 border-white hover:bg-white hover:text-emerald-700 text-xl font-semibold px-12 py-5 rounded-3xl transition-all">
+                        Fale conosco
+                    </a>
+                </div>
+                
+                <div class="mt-20 flex justify-center gap-8 text-sm uppercase tracking-widest">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-check text-emerald-300"></i>
+                        <span>100% renovável</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-check text-emerald-300"></i>
+                        <span>Certificado carbono zero</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-check text-emerald-300"></i>
+                        <span>Parceria com 50+ produtores</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center text-emerald-200 text-xs tracking-widest">
+            <span>ROLE PARA SAIBA MAIS</span>
+            <i class="fas fa-chevron-down mt-2 animate-bounce text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="py-24 bg-emerald-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-block bg-emerald-100 text-emerald-700 px-6 py-2 rounded-3xl text-sm font-medium mb-6">Quem somos</div>
+                    <h2 class="section-title text-5xl font-bold mb-8 leading-tight">
+                        Produzindo hoje com visão para o amanhã
+                    </h2>
+                    <div class="prose prose-lg text-gray-600">
+                        <p class="text-xl mb-8">
+                            A Agro Forte é uma empresa brasileira de ponta que transforma a agricultura tradicional em uma indústria inteligente, 
+                            sustentável e altamente eficiente. Com sede em Minas Gerais, somos líderes em tecnologias de precisão agrícola.
+                        </p>
+                        <p>
+                            Nosso compromisso vai além da colheita: estamos construindo um futuro onde o solo, a água e o ar permanecem vivos para as próximas gerações.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-12 grid grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="text-5xl font-bold text-emerald-600">12</div>
+                            <div class="text-sm font-medium text-gray-500 mt-2">ANOS NO MERCADO</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-5xl font-bold text-emerald-600">28</div>
+                            <div class="text-sm font-medium text-gray-500 mt-2">PRODUTORES PARCEIROS</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-5xl font-bold text-emerald-600">94%</div>
+                            <div class="text-sm font-medium text-gray-500 mt-2">REDUÇÃO DE EMISSÕES</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <img src="https://picsum.photos/id/1016/800/900" 
+                         alt="Agricultores trabalhando em campo sustentável" 
+                         class="rounded-3xl shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-3xl shadow-xl max-w-xs">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center text-4xl">🌍</div>
+                            <div>
+                                <div class="font-semibold text-emerald-700">Certificação Orgânica</div>
+                                <div class="text-emerald-600 text-sm">GlobalG.A.P. + Carbono Zero</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUSTENTABILIDADE -->
+    <section id="sustentabilidade" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-block bg-emerald-100 text-emerald-700 px-6 py-2 rounded-3xl text-sm font-medium mb-6">NOSSO COMPROMISSO</div>
+                <h2 class="section-title text-5xl font-bold mb-6">Sustentabilidade não é opção, é nossa essência</h2>
+                <p class="text-2xl text-gray-600 max-w-2xl mx-auto">
+                    Tecnologias que protegem o planeta e aumentam a produtividade
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="card-hover bg-white border border-emerald-200 rounded-3xl p-8">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-4xl mb-8">🌱</div>
+                    <h3 class="text-2xl font-semibold mb-4">Agricultura de Precisão</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Sensores IoT que medem solo, umidade, temperatura e pH em tempo real. 
+                        Redução de 35% no uso de água e fertilizantes sem perder rendimento.
+                    </p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="card-hover bg-white border border-emerald-200 rounded-3xl p-8">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-4xl mb-8">🌿</div>
+                    <h3 class="text-2xl font-semibold mb-4">Biodiversidade &amp; Solos Vivos</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Integração de rotação de culturas e cobertura vegetal. 
+                        Aumento de 28% na matéria orgânica do solo e retorno dos microrganismos benéficos.
+                    </p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="card-hover bg-white border border-emerald-200 rounded-3xl p-8">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-4xl mb-8">⚡</div>
+                    <h3 class="text-2xl font-semibold mb-4">Energia 100% Renovável</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Painéis solares nos campos e usinas próprias. 
+                        Redução de 94% nas emissões de CO₂ desde 2018.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-20 bg-emerald-700 text-white rounded-3xl p-16 text-center">
+                <div class="max-w-2xl mx-auto">
+                    <h3 class="text-4xl font-bold mb-6">Juntos somos mais fortes</h3>
+                    <p class="text-xl mb-10">
+                        Nossa missão é levar a tecnologia sustentável para milhares de produtores brasileiros.
+                    </p>
+                    <a href="#produtos" onclick="smoothScrollTo('produtos')" 
+                       class="inline-block bg-white text-emerald-700 hover:bg-emerald-100 font-semibold text-xl px-16 py-6 rounded-3xl transition-all">
+                        Ver nossos produtos e soluções
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos" class="py-24 bg-emerald-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-block bg-white text-emerald-700 px-6 py-2 rounded-3xl text-sm font-medium mb-6">NOSSA LINHA DE PRODUTOS</div>
+                <h2 class="section-title text-5xl font-bold mb-6">Tecnologia que transforma campos</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Produto 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden card-hover">
+                    <div class="h-56 bg-emerald-100 flex items-center justify-center text-7xl">📊</div>
+                    <div class="p-8">
+                        <h4 class="font-semibold text-2xl mb-2">Sensor IoT Solo</h4>
+                        <p class="text-emerald-600 text-sm mb-6">Monitoramento em tempo real de 12 parâmetros</p>
+                        <ul class="text-sm space-y-3 text-gray-600">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Previsão de colheita</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Alerta de pragas</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Integração com app</li>
+                        </ul>
+                        <div class="mt-8 text-4xl font-bold text-emerald-600">R$ 1.899</div>
+                        <button onclick="alert('Produto adicionado ao carrinho! (demo)')" 
+                                class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-2xl font-medium">
+                            Comprar agora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden card-hover">
+                    <div class="h-56 bg-emerald-100 flex items-center justify-center text-7xl">🌍</div>
+                    <div class="p-8">
+                        <h4 class="font-semibold text-2xl mb-2">Plataforma de Carbono Zero</h4>
+                        <p class="text-emerald-600 text-sm mb-6">Certificação automática de emissões</p>
+                        <ul class="text-sm space-y-3 text-gray-600">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Relatórios oficiais</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Créditos de carbono</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Exportação facilitada</li>
+                        </ul>
+                        <div class="mt-8 text-4xl font-bold text-emerald-600">R$ 4.900</div>
+                        <button onclick="alert('Produto adicionado ao carrinho! (demo)')" 
+                                class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-2xl font-medium">
+                            Comprar agora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="bg-white rounded-3xl overflow-hidden card-hover">
+                    <div class="h-56 bg-emerald-100 flex items-center justify-center text-7xl">💧</div>
+                    <div class="p-8">
+                        <h4 class="font-semibold text-2xl mb-2">Irrigação Inteligente</h4>
+                        <p class="text-emerald-600 text-sm mb-6">Controle automático por satélite</p>
+                        <ul class="text-sm space-y-3 text-gray-600">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Economia de até 45%</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Evitar desperdício</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Monitoramento via celular</li>
+                        </ul>
+                        <div class="mt-8 text-4xl font-bold text-emerald-600">R$ 8.500</div>
+                        <button onclick="alert('Produto adicionado ao carrinho! (demo)')" 
+                                class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-2xl font-medium">
+                            Comprar agora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="bg-white rounded-3xl overflow-hidden card-hover">
+                    <div class="h-56 bg-emerald-100 flex items-center justify-center text-7xl">🍂</div>
+                    <div class="p-8">
+                        <h4 class="font-semibold text-2xl mb-2">Fertilizante Orgânico Avançado</h4>
+                        <p class="text-emerald-600 text-sm mb-6">Baseado em microrganismos nativos</p>
+                        <ul class="text-sm space-y-3 text-gray-600">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> 100% biodegradável</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Aumenta rendimento 22%</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Certificado orgânico</li>
+                        </ul>
+                        <div class="mt-8 text-4xl font-bold text-emerald-600">R$ 890</div>
+                        <button onclick="alert('Produto adicionado ao carrinho! (demo)')" 
+                                class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-2xl font-medium">
+                            Comprar agora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="py-24 bg-white border-t border-b">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">O que nossos produtores dizem</h2>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-amber-50 p-10 rounded-3xl card-hover">
+                    <div class="flex gap-1 text-amber-400 mb-6">★★★★★</div>
+                    <p class="italic text-lg">"A Agro Forte mudou nosso negócio. Reduzimos água em 40% e o solo está mais rico que nunca. Recomendo a todos!"</p>
+                    <div class="mt-10 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-600 rounded-full"></div>
+                        <div>
+                            <div class="font-semibold">Marcos Silva</div>
+                            <div class="text-sm text-gray-500">Produtor de soja • Minas Gerais</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-amber-50 p-10 rounded-3xl card-hover">
+                    <div class="flex gap-1 text-amber-400 mb-6">★★★★★</div>
+                    <p class="italic text-lg">"A certificação de carbono zero foi um diferencial enorme para nossos clientes europeus. Aumentou nossa exportação em 65%!"</p>
+                    <div class="mt-10 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-600 rounded-full"></div>
+                        <div>
+                            <div class="font-semibold">Ana Costa</div>
+                            <div class="text-sm text-gray-500">Produtora de café • São Paulo</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-amber-50 p-10 rounded-3xl card-hover">
+                    <div class="flex gap-1 text-amber-400 mb-6">★★★★★</div>
+                    <p class="italic text-lg">"O melhor investimento que fizemos em anos. Agora dormimos em paz sabendo que nosso campo está 100% sustentável."</p>
+                    <div class="mt-10 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-600 rounded-full"></div>
+                        <div>
+                            <div class="font-semibold">João Mendes</div>
+                            <div class="text-sm text-gray-500">Produtor de milho • Mato Grosso</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="py-24 bg-emerald-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-5xl font-bold mb-8">Vamos construir juntos o futuro sustentável?</h2>
+                    <p class="text-2xl text-emerald-100 mb-12">
+                        Entre em contato conosco e descubra como podemos ajudar sua propriedade a ficar ainda mais forte e verde.
+                    </p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <div class="text-4xl">📍</div>
+                            <div>
+                                <div class="font-medium">Minas Gerais, Brasil</div>
+                                <div class="text-emerald-200">Av. das Indústrias, 1234</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="text-4xl">📞</div>
+                            <div>
+                                <div class="font-medium">(31) 99999-9999</div>
+                                <div class="text-emerald-200">WhatsApp disponível</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="text-4xl">✉️</div>
+                            <div>
+                                <div class="font-medium">contato@agroforte.com.br</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulário -->
+                <form id="contact-form" class="bg-white/10 backdrop-blur-xl rounded-3xl p-10">
+                    <div class="space-y-8">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Seu nome</label>
+                            <input type="text" id="nome" required
+                                   class="w-full bg-white/10 border border-white/30 rounded-2xl px-6 py-5 focus:outline-none focus:border-emerald-400 transition">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" id="email" required
+                                       class="w-full bg-white/10 border border-white/30 rounded-2xl px-6 py-5 focus:outline-none focus:border-emerald-400 transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Telefone</label>
+                                <input type="tel" id="telefone"
+                                       class="w-full bg-white/10 border border-white/30 rounded-2xl px-6 py-5 focus:outline-none focus:border-emerald-400 transition">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Mensagem</label>
+                            <textarea id="mensagem" rows="6" required
+                                      class="w-full bg-white/10 border border-white/30 rounded-2xl px-6 py-5 focus:outline-none focus:border-emerald-400 transition resize-none"></textarea>
+                        </div>
+                        
+                        <button type="submit"
+                                class="w-full bg-emerald-500 hover:bg-emerald-400 transition py-6 rounded-3xl text-xl font-semibold">
+                            Enviar mensagem
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-950 text-emerald-200 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center gap-3 text-white mb-6">
+                        <div class="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center text-3xl">🌱</div>
+                        <span class="text-3xl font-bold">Agro Forte</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        Transformando campos em paraísos verdes.<br>
+                        Sustentabilidade que gera lucro.
+                    </p>
+                </div>
+                
+                <div>
+                    <div class="font-medium mb-6 text-white">Links rápidos</div>
+                    <div class="space-y-3 text-sm">
+                        <a href="#sobre" class="block hover:text-white transition">Quem somos</a>
+                        <a href="#sustentabilidade" class="block hover:text-white transition">Sustentabilidade</a>
+                        <a href="#produtos" class="block hover:text-white transition">Produtos</a>
+                        <a href="#contato" class="block hover:text-white transition">Contato</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-medium mb-6 text-white">Rede social</div>
+                    <div class="flex gap-6 text-3xl">
+                        <a href="#" class="hover:text-emerald-400 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-emerald-400 transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-emerald-400 transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="text-right">
+                    <div class="text-xs uppercase tracking-widest mb-2">© 2026 Agro Forte</div>
+                    <div class="text-xs opacity-70">Todos os direitos reservados.</div>
+                    <div class="text-xs opacity-70 mt-8">Desenvolvido com ❤️ por Grok</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded
+        function initTailwind() {
+            // Already configured via CDN
+        }
+        
+        // Smooth scroll
+        function smoothScrollTo(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        }
+        
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            menu.classList.toggle('hidden');
+            btn.innerHTML = menu.classList.contains('hidden') 
+                ? `<i class="fas fa-bars"></i>` 
+                : `<i class="fas fa-times"></i>`;
+        }
+        
+        // Contact form demo
+        function handleContactForm() {
+            const form = document.getElementById('contact-form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('✅ Mensagem enviada com sucesso! Em breve entraremos em contato.');
+                    form.reset();
+                });
+            }
+        }
+        
+        // Initialize everything
+        function initialize() {
+            initTailwind();
+            toggleMobileMenu(); // default hidden
+            handleContactForm();
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                const menu = document.getElementById('mobile-menu');
+                const btn = document.getElementById('mobile-menu-btn');
+                if (!menu.contains(e.target) && !btn.contains(e.target)) {
+                    menu.classList.add('hidden');
+                    btn.innerHTML = `<i class="fas fa-bars"></i>`;
+                }
+            });
+        }
+        
+        // Run when page loads
+        window.onload = initialize;
+    </script>
+</body>
+</html>
